@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La procédure en un schéma — MOOC 5 Surendettement</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.enc.okb{background:#F1F8F3;border-left-color:var(--ok)}.enc.okb .t{color:var(--ok)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div,.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+td.n{text-align:right;white-space:nowrap}
+b,strong{color:var(--vert)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--prune);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn.sec{background:#fff;color:var(--prune);border:2px solid var(--prune)}
+.btn:disabled{background:#B9A9B4;cursor:default}
+.btn.valide{background:var(--ok)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score{font-weight:800;color:var(--prune-fonce);font-size:17px}
+.fige{pointer-events:none}
+.mail{background:#fff;border:1px solid var(--filet);border-radius:8px;font-size:14.8px;margin:12px 0}
+.mail .tete{background:var(--prune-clair);padding:8px 14px;border-radius:8px 8px 0 0;font-size:13.5px;color:var(--prune-fonce)}
+.mail .corps{padding:12px 16px}
+textarea{width:100%;min-height:90px;font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--filet);border-radius:8px}
+textarea:disabled{background:#F7F2F5}
+.modele{display:none}
+.modele.vu{display:block}
+.coche label{display:block;padding:4px 0;cursor:pointer}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:640px){.duo,.tri{grid-template-columns:1fr}h1{font-size:22px}}
+
+.flux{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.flux .b{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;width:100%;max-width:640px;font-size:14.6px}
+.flux .b.q{background:#FCF8F0;border-color:#E8D3A6}
+.flux .b.a{background:var(--prune-clair);border-color:#E2C3D7}
+.flux .b.r{background:#FBF4F4;border-color:#E7C2C2}
+.flux .b .h{font-weight:800;color:var(--prune-fonce);font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.flux .f{color:var(--accent);font-size:20px;line-height:1;padding:4px 0}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lbl.oui{color:var(--ok)}.lbl.non{color:var(--ko)}
+.ref{font-size:12.5px;color:var(--gris-moyen);margin-top:4px}
+dl.lex{margin:0}dl.lex dt{font-weight:800;color:var(--prune-fonce);margin-top:14px}dl.lex dd{margin:2px 0 0 0}
+@media(max-width:640px){.branches{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">MOOC 5 · Surendettement <span>/</span> Séquence 1</div><h1>La procédure en un schéma</h1><p class="sous">Les phases et les fenêtres du créancier</p>
+</div></header>
+<div class="wrap">
+<h2><span class="num">1 ·</span>Les phases et les fenêtres du créancier</h2><div class="flux"><div class="b "><div class="h">1. Dépôt du dossier</div>Le débiteur déclare ses revenus, son patrimoine et ses créanciers. Les créanciers sont informés et <b>actualisent le montant de leur créance</b>.</div><div class="f">▼</div><div class="b q"><div class="h">2. Décision de recevabilité</div>Notifiée aux créanciers avec l'état d'endettement. <b>Effet</b> : suspension des procédures d'exécution, deux ans au plus, sauf dettes alimentaires.<div class="ref">C. consom., art. L. 722-2</div></div><div class="f">▼</div><div class="b r"><div class="h">Fenêtre 1 — contester la recevabilité</div><b>15 jours</b> à compter de la notification. Motifs : personne physique, bonne foi, impossibilité manifeste. Le recours ne lève pas la suspension des poursuites.<div class="ref">C. consom., art. L. 711-1, L. 722-2</div></div><div class="f">▼</div><div class="b q"><div class="h">3. Orientation et mesures</div>Plan conventionnel, mesures imposées ou rétablissement personnel.</div><div class="f">▼</div><div class="branches"><div><div class="lbl">Plan conventionnel</div><div class="b r"><div class="h">Refuser — 30 jours</div>Le silence vaut <b>accord</b>. Aucun recours devant le juge ensuite.<div class="ref">C. consom., art. L. 732-3</div></div></div><div><div class="lbl">Mesures imposées · rétablissement personnel</div><div class="b r"><div class="h">Fenêtre 2 — contester — 30 jours</div>À compter de la notification. Le juge statue sur l'ensemble et peut vérifier votre créance.<div class="ref">C. consom., art. L. 733-10 à L. 733-12</div></div></div></div><div class="f">▼</div><div class="b a"><div class="h">4. Exécution</div>Plan conventionnel non respecté : <b>caduc 15 jours</b> après une mise en demeure infructueuse. Mesures imposées : clause de déchéance ou décision du juge.<div class="ref">C. consom., art. R. 732-2</div></div></div><div class="enc ci"><span class="t">Le guichet unique</span>Toute contestation passe par le <b>secrétariat de la commission</b>, par déclaration signée et motivée, remise contre récépissé ou en recommandé. Envoyée au greffe, elle est irrecevable. Le juge compétent est toujours le juge des contentieux de la protection.</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
